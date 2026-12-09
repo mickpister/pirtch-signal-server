@@ -33,7 +33,7 @@ public class UserAgentTagUtil {
   public static final String LIBSIGNAL_VERSION_TAG = "libsignalVersion";
 
   public static final String SERVER_UA =
-      String.format("Signal-Server/%s (%s)", WhisperServerVersion.getServerVersion(), UUID.randomUUID());
+      String.format("Pirtch-Server/%s (%s)", WhisperServerVersion.getServerVersion(), UUID.randomUUID());
 
   private static final Pattern STANDARD_ADDITIONAL_SPECIFIERS_PATTERN =
       Pattern.compile("^(Android|iOS|Windows|macOS|Linux)[ /](\\S+) libsignal/([\\d.]+).*$", Pattern.CASE_INSENSITIVE);

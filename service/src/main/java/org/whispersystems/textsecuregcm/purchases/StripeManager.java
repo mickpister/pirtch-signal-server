@@ -100,7 +100,7 @@ public class StripeManager implements CustomerAwareSubscriptionPaymentProcessor,
       final String boostDescription,
       final Map<PaymentMethod, Set<String>> supportedCurrenciesByPaymentMethod) {
 
-    Stripe.setAppInfo("Signal-Server", WhisperServerVersion.getServerVersion());
+    Stripe.setAppInfo("Pirtch-Server", WhisperServerVersion.getServerVersion());
     Stripe.enableTelemetry = false;
 
     this.stripeClient = Objects.requireNonNull(stripeClient);
