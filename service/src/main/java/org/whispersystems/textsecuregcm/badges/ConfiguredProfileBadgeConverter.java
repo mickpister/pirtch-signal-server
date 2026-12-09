@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import org.signal.i18n.HeaderControlledResourceBundleLookup;
+import org.pirtch.i18n.HeaderControlledResourceBundleLookup;
 import org.whispersystems.textsecuregcm.configuration.BadgeConfiguration;
 import org.whispersystems.textsecuregcm.configuration.BadgesConfiguration;
 import org.whispersystems.textsecuregcm.entities.Badge;
@@ -26,7 +26,7 @@ import org.whispersystems.textsecuregcm.storage.AccountBadge;
 public class ConfiguredProfileBadgeConverter implements ProfileBadgeConverter, BadgeTranslator {
 
   @VisibleForTesting
-  static final String BASE_NAME = "org.signal.badges.Badges";
+  static final String BASE_NAME = "org.pirtch.badges.Badges";
 
   private final Clock clock;
   private final Map<String, BadgeConfiguration> knownBadges;

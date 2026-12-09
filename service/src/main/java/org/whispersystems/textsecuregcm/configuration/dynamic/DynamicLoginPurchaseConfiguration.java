@@ -4,5 +4,5 @@
  */
 package org.whispersystems.textsecuregcm.configuration.dynamic;
 
-/// @param enabled whether clients may exchange a one-time purchase for a Signal Login receipt credential
+/// @param enabled whether clients may exchange a one-time purchase for a Pirtch Login receipt credential
 public record DynamicLoginPurchaseConfiguration(boolean enabled) {}

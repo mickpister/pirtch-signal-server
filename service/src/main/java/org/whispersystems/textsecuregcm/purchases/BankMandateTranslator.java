@@ -10,10 +10,10 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.ResourceBundle;
 import javax.annotation.Nonnull;
-import org.signal.i18n.HeaderControlledResourceBundleLookup;
+import org.pirtch.i18n.HeaderControlledResourceBundleLookup;
 
 public class BankMandateTranslator {
-  private static final String BASE_NAME = "org.signal.bankmandate.BankMandate";
+  private static final String BASE_NAME = "org.pirtch.bankmandate.BankMandate";
   private final HeaderControlledResourceBundleLookup headerControlledResourceBundleLookup;
 
   public BankMandateTranslator(

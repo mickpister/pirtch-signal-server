@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-package org.signal.integration;
+package org.pirtch.integration;
 
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;

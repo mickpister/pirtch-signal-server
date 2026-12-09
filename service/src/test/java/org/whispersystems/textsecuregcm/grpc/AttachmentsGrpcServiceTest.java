@@ -84,7 +84,7 @@ class AttachmentsGrpcServiceTest extends
           Base64.getMimeEncoder().encodeToString(keyPair.getPrivate().getEncoded()) + "\n" +
           "-----END PRIVATE KEY-----";
       final GcsAttachmentGenerator gcsAttachmentGenerator = new GcsAttachmentGenerator(
-          "some-cdn.signal.org", "signal@example.com", "/attach-here", gcsPrivateKeyPem);
+          "some-cdn.signal.org", "pirtch@example.com", "/attach-here", gcsPrivateKeyPem);
       final TusAttachmentGenerator tusAttachmentGenerator =
           new TusAttachmentGenerator(new TusConfiguration(new SecretBytes(TUS_SECRET), TUS_URL, TusConfiguration.DEFAULT_TOKEN_EXPIRATION));
 
@@ -200,7 +200,7 @@ class AttachmentsGrpcServiceTest extends
     final String credential = queryParamMap.get("X-Goog-Credential");
     final String[] credentialParts = credential.split("/");
     assertThat(credentialParts).hasSize(5);
-    assertThat(credentialParts[0]).isEqualTo("signal@example.com");
+    assertThat(credentialParts[0]).isEqualTo("pirtch@example.com");
     assertThat(credentialParts[2]).isEqualTo("auto");
     assertThat(credentialParts[3]).isEqualTo("storage");
     assertThat(credentialParts[4]).isEqualTo("goog4_request");

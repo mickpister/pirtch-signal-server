@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-package org.signal.i18n;
+package org.pirtch.i18n;
 
 import java.util.Locale;
 import java.util.ResourceBundle;

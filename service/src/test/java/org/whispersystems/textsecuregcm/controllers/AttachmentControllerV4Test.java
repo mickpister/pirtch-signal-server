@@ -99,7 +99,7 @@ class AttachmentControllerV4Test {
   static {
     try {
       final GcsAttachmentGenerator gcsAttachmentGenerator = new GcsAttachmentGenerator("some-cdn.signal.org",
-          "signal@example.com", "/attach-here", RSA_PRIVATE_KEY_PEM);
+          "pirtch@example.com", "/attach-here", RSA_PRIVATE_KEY_PEM);
       resources = ResourceExtension.builder()
           .addProvider(AuthHelper.getAuthFilter())
           .addProvider(new AuthValueFactoryProvider.Binder<>(AuthenticatedDevice.class))
@@ -242,7 +242,7 @@ class AttachmentControllerV4Test {
     final String credential = queryParamMap.get("X-Goog-Credential");
     String[] credentialParts = credential.split("/");
     assertThat(credentialParts).hasSize(5);
-    assertThat(credentialParts[0]).isEqualTo("signal@example.com");
+    assertThat(credentialParts[0]).isEqualTo("pirtch@example.com");
     assertThat(credentialParts[2]).isEqualTo("auto");
     assertThat(credentialParts[3]).isEqualTo("storage");
     assertThat(credentialParts[4]).isEqualTo("goog4_request");

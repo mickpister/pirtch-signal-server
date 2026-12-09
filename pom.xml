@@ -16,7 +16,7 @@
     </repository>
     <repository>
       <id>signal-build-artifacts</id>
-      <name>Signal Build Artifacts</name>
+      <name>Pirtch Build Artifacts</name>
       <url>https://build-artifacts.signal.org/libraries/maven</url>
       <snapshots>
         <enabled>false</enabled>

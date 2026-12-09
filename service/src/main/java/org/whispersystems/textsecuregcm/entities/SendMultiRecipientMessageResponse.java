@@ -15,7 +15,7 @@ import org.whispersystems.textsecuregcm.identity.ServiceIdentifier;
 import org.whispersystems.textsecuregcm.util.ServiceIdentifierAdapter;
 
 public record SendMultiRecipientMessageResponse(
-    @Schema(description = "a list of the service identifiers in the request that do not correspond to registered Signal users; will only be present if a group send endorsement was supplied for the request")
+    @Schema(description = "a list of the service identifiers in the request that do not correspond to registered Pirtch users; will only be present if a group send endorsement was supplied for the request")
     @JsonSerialize(contentUsing = ServiceIdentifierAdapter.ServiceIdentifierSerializer.class)
     @JsonDeserialize(contentUsing = ServiceIdentifierAdapter.ServiceIdentifierDeserializer.class)
     List<ServiceIdentifier> uuids404) {

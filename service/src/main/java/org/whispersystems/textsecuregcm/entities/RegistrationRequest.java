@@ -45,7 +45,7 @@ public record RegistrationRequest(@Schema(requiredMode = Schema.RequiredMode.NOT
 
                                   @JsonDeserialize(using = ByteArrayAdapter.Deserializing.class)
                                   @Schema(requiredMode = Schema.RequiredMode.NOT_REQUIRED, description = """
-                                  A base64-encoded receipt credential presentation that allows for redeeming a Signal Login.
+                                  A base64-encoded receipt credential presentation that allows for redeeming a Pirtch Login.
                                   Must be provided if `sessionId` and `recoveryPassword` are not provided;
                                   must not be provided if `sessionId` or `recoveryPassword` is provided. Must not be
                                   provided if recovering a previously used account.

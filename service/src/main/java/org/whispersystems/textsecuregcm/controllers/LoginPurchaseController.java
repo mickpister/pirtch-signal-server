@@ -86,7 +86,7 @@ public class LoginPurchaseController {
   @ApiResponse(responseCode = "204", description = "The purchase is still pending with the payment provider. The client may retry later.")
   @ApiResponse(responseCode = "400", description = """
       Invalid request: malformed request, failed zkgroup verification, unsupported paymentProvider, the provided
-      purchase identifier not for a Signal Login, or login purchases are not currently enabled.
+      purchase identifier not for a Pirtch Login, or login purchases are not currently enabled.
       """)
   @ApiResponse(responseCode = "402", description = "The purchase did not complete successfully. The body may include ChargeFailure details.",
       content = @Content(schema = @Schema(

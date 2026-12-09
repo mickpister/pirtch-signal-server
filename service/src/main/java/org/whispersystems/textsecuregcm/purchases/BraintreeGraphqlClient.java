@@ -130,7 +130,7 @@ class BraintreeGraphqlClient {
         Optional.present(false), // offerPayLater,
         Optional.absent(),
         Optional.present(
-            new PayPalExperienceProfileInput(Optional.present("Signal"),
+            new PayPalExperienceProfileInput(Optional.present("Pirtch"),
                 Optional.present(false),
                 Optional.present(PayPalLandingPageType.LOGIN),
                 Optional.present(locale),
@@ -236,7 +236,7 @@ class BraintreeGraphqlClient {
         Optional.present(false), // offerPayPalCredit
         Optional.absent(),
         Optional.present(
-            new PayPalBillingAgreementExperienceProfileInput(Optional.present("Signal"),
+            new PayPalBillingAgreementExperienceProfileInput(Optional.present("Pirtch"),
                 Optional.present(false), // collectShippingAddress
                 Optional.present(PayPalLandingPageType.LOGIN),
                 Optional.present(locale),

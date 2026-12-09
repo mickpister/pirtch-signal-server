@@ -21,10 +21,10 @@ put.sh
 deployer-staging.properties
 deployer-production.properties
 deployer.log
-/service/src/main/resources/org/signal/badges/Badges_*.properties
-!/service/src/main/resources/org/signal/badges/Badges_en.properties
-/service/src/main/resources/org/signal/subscriptions/Subscriptions_*.properties
-!/service/src/main/resources/org/signal/subscriptions/Subscriptions_en.properties
+/service/src/main/resources/org/pirtch/badges/Badges_*.properties
+!/service/src/main/resources/org/pirtch/badges/Badges_en.properties
+/service/src/main/resources/org/pirtch/subscriptions/Subscriptions_*.properties
+!/service/src/main/resources/org/pirtch/subscriptions/Subscriptions_en.properties
 .project
 .classpath
 .settings

@@ -131,7 +131,7 @@ public class MessageController {
   private static final String INCORRECT_SYNC_MESSAGE_REGISTRATION_IDS_COUNTER_NAME =
       MetricsUtil.name(MessageController.class, "incorrectSyncMessageRegistrationIds");
 
-  // The Signal desktop client (really, JavaScript in general) can handle message timestamps at most 100,000,000 days
+  // The Pirtch desktop client (really, JavaScript in general) can handle message timestamps at most 100,000,000 days
   // past the epoch; please see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#the_epoch_timestamps_and_invalid_date
   // for additional details.
   public static final long MAX_TIMESTAMP = 86_400_000L * 100_000_000L;
@@ -180,7 +180,7 @@ public class MessageController {
       description="The message is not a story and the authorization, unauthorized access key, or group send endorsement token is missing or incorrect")
   @ApiResponse(
       responseCode="404",
-      description="The message is not a story and some the recipient service ID does not correspond to a registered Signal user")
+      description="The message is not a story and some the recipient service ID does not correspond to a registered Pirtch user")
   @ApiResponse(
       responseCode = "409", description = "Incorrect set of devices supplied for recipient",
       content = @Content(schema = @Schema(implementation = MismatchedDevicesResponse.class)))
@@ -451,7 +451,7 @@ public class MessageController {
       description="The message is not a story and the unauthorized access key or group send endorsement token is missing or incorrect")
   @ApiResponse(
       responseCode="404",
-      description="The message is not a story and some of the recipient service IDs do not correspond to registered Signal users")
+      description="The message is not a story and some of the recipient service IDs do not correspond to registered Pirtch users")
   @ApiResponse(
       responseCode = "409", description = "Incorrect set of devices supplied for some recipients",
       content = @Content(schema = @Schema(implementation = AccountMismatchedDevices[].class)))
@@ -535,7 +535,7 @@ public class MessageController {
     checkGroupSendToken(multiRecipientMessage.getRecipients().keySet(), groupSendTokenHeader);
 
     // At this point, the caller has at least superficially provided the information needed to send a multi-recipient
-    // message. Attempt to resolve the destination service identifiers to Signal accounts.
+    // message. Attempt to resolve the destination service identifiers to Pirtch accounts.
     final Map<SealedSenderMultiRecipientMessage.Recipient, Account> resolvedRecipients =
         MessageUtil.resolveRecipients(accountsManager, multiRecipientMessage);
 
@@ -566,7 +566,7 @@ public class MessageController {
     }
 
     // At this point, the caller has at least superficially provided the information needed to send a multi-recipient
-    // message. Attempt to resolve the destination service identifiers to Signal accounts.
+    // message. Attempt to resolve the destination service identifiers to Pirtch accounts.
     final Map<SealedSenderMultiRecipientMessage.Recipient, Account> resolvedRecipients =
         MessageUtil.resolveRecipients(accountsManager, multiRecipientMessage);
 

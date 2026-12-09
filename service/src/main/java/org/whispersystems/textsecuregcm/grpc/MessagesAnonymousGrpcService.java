@@ -295,7 +295,7 @@ public class MessagesAnonymousGrpcService extends SimpleMessagesAnonymousGrpc.Me
         response.throwStatusOr(_ -> GrpcExceptions.rateLimitExceeded(null)));
 
     // At this point, the caller has at least superficially provided the information needed to send a multi-recipient
-    // message. Attempt to resolve the destination service identifiers to Signal accounts.
+    // message. Attempt to resolve the destination service identifiers to Pirtch accounts.
     final Map<SealedSenderMultiRecipientMessage.Recipient, Account> resolvedRecipients =
         MessageUtil.resolveRecipients(accountsManager, multiRecipientMessage);
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-package org.signal.integration;
+package org.pirtch.integration;
 
 import static java.util.Objects.requireNonNull;
 
@@ -72,8 +72,8 @@ import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.eclipse.jetty.websocket.api.exceptions.UpgradeException;
 import org.eclipse.jetty.websocket.client.ClientUpgradeRequest;
 import org.eclipse.jetty.websocket.client.WebSocketClient;
-import org.signal.integration.config.Config;
-import org.signal.integration.config.WebAuthnConfiguration;
+import org.pirtch.integration.config.Config;
+import org.pirtch.integration.config.WebAuthnConfiguration;
 import org.signal.libsignal.protocol.IdentityKey;
 import org.signal.libsignal.protocol.ecc.ECKeyPair;
 import org.signal.libsignal.protocol.ecc.ECPublicKey;

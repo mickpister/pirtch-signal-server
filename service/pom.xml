@@ -797,7 +797,7 @@
                   <path>
                     <from>${project.basedir}/config</from>
                     <includes>*.yml</includes>
-                    <into>/usr/share/signal/</into>
+                    <into>/usr/share/pirtch/</into>
                   </path>
                   <path>
                     <from>${project.build.directory}/jib-extra</from>

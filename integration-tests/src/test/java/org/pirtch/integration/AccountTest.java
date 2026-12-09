@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-package org.signal.integration;
+package org.pirtch.integration;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -59,7 +59,7 @@ import org.signal.chat.account.ListMfaKeysResponse;
 import org.signal.chat.account.StartWebAuthnRegistrationRequest;
 import org.signal.chat.account.StartWebAuthnRegistrationResponse;
 import org.signal.chat.account.TotpParameters;
-import org.signal.integration.config.WebAuthnConfiguration;
+import org.pirtch.integration.config.WebAuthnConfiguration;
 import org.signal.libsignal.protocol.IdentityKey;
 import org.signal.libsignal.protocol.ecc.ECKeyPair;
 import org.signal.libsignal.usernames.BaseUsernameException;

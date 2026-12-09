@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-package org.signal.integration;
+package org.pirtch.integration;
 
 import io.micrometer.common.util.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;

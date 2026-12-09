@@ -540,20 +540,20 @@ public class SubscriptionController {
       Map<Long, LevelConfiguration> levels,
       @Schema(description = "Backup specific configuration")
       BackupConfiguration backup,
-      @Schema(description = "Signal Login specific configuration")
+      @Schema(description = "Pirtch Login specific configuration")
       LoginConfiguration login,
       @Schema(description = "The maximum value of a one-time donation SEPA transaction")
       BigDecimal sepaMaximumEuros) {}
 
-  @Schema(description = "Configuration for one-time Signal Login purchases")
+  @Schema(description = "Configuration for one-time Pirtch Login purchases")
   public record LoginConfiguration(
-      @Schema(description = "The receipt level associated with a Signal Login purchase")
+      @Schema(description = "The receipt level associated with a Pirtch Login purchase")
       long level,
-      @Schema(description = "The play billing productID associated with a Signal Login purchase")
+      @Schema(description = "The play billing productID associated with a Pirtch Login purchase")
       String playProductId,
-      @Schema(description = "The play billing optionID to use to purchase a Signal Login")
+      @Schema(description = "The play billing optionID to use to purchase a Pirtch Login")
       String playOptionId,
-      @Schema(description = "The App Store productID associated with a Signal Login purchase")
+      @Schema(description = "The App Store productID associated with a Pirtch Login purchase")
       String appStoreProductId) {}
 
   public record BackupConfiguration(

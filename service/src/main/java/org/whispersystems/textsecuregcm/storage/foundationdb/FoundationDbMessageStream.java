@@ -114,7 +114,7 @@ public class FoundationDbMessageStream implements MessageStream {
   /// @implNote The message publisher is stitched together by concatenating:
   /// 1. **A finite message publisher**: On initial request, we record the current end-of-queue key in the device mailbox.
   ///    Then, we fetch all messages in order until the recorded key and finally complete the stream
-  /// 2. **A queue-empty signal** is emitted
+  /// 2. **A queue-empty pirtch** is emitted
   /// 3. **An infinite message publisher**: We start reading from where the finite publisher left off. When all messages
   ///    are read, we wait for new messages, publish them, then wait again in a loop forever (until the flux is canceled
   ///    explicitly or due to an error). This is accomplished by setting a FoundationDB [watch](https://github.com/apple/foundationdb/wiki/An-Overview-how-Watches-Work)

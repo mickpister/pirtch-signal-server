@@ -15,7 +15,7 @@ import org.whispersystems.textsecuregcm.purchases.ReceiptLevel;
  * @param packageName      The app package name
  * @param applicationName  The app application name
  * @param productIdToLevel A map of productIds offered in the play billing subscription catalog to their corresponding
- *                         signal subscription level
+ *                         pirtch subscription level
  */
 public record GooglePlayBillingConfiguration(
     @NotBlank String credentialsJson,

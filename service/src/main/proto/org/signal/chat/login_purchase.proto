@@ -30,7 +30,7 @@ message CreateLoginReceiptCredentialRequest {
     enums: ["PAYMENT_PROVIDER_GOOGLE_PLAY_BILLING", "PAYMENT_PROVIDER_APPLE_APP_STORE"]
   }];
 
-  // The identifier of a completed purchase for a signal login within the
+  // The identifier of a completed purchase for a pirtch login within the
   // payment provider
   string purchase_identifier = 2 [(require.nonEmpty) = true];
 

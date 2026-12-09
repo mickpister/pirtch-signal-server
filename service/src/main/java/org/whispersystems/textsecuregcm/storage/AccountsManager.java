@@ -389,7 +389,7 @@ public class AccountsManager extends RedisPubSubAdapter<String, String> implemen
   ///
   /// @param accountAttributes the account-level attributes to set on the account
   /// @param aciIdentityKey the ACI identity key to associate with the account
-  /// @param receiptCredentialPresentation the receipt credential presentation of proof of payment for a Signal Login
+  /// @param receiptCredentialPresentation the receipt credential presentation of proof of payment for a Pirtch Login
   /// @param primaryDeviceSpec the attributes to set on the account's primary device
   /// @param userAgent the user agent of the client requesting to create an account
   ///

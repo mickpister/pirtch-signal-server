@@ -323,7 +323,7 @@ public class Accounts {
     try {
       final AttributeValue uuidAttr = AttributeValues.fromUUID(account.getAccountIdentifier());
 
-      final TransactWriteItem signalLoginReceiptConstraintPut =
+      final TransactWriteItem pirtchLoginReceiptConstraintPut =
           redeemedReceiptsManager.buildTransactWriteItemForReceipt(
               receiptCredentialPresentation.getReceiptSerial(),
               Instant.ofEpochSecond(receiptCredentialPresentation.getReceiptExpirationTime()),
@@ -332,7 +332,7 @@ public class Accounts {
       final TransactWriteItem accountPut = buildAccountPut(account, uuidAttr, Optional.empty(), Optional.empty());
 
       final Collection<TransactWriteItem> writeItems = new ArrayList<>(
-          List.of(signalLoginReceiptConstraintPut, accountPut));
+          List.of(pirtchLoginReceiptConstraintPut, accountPut));
 
       final int additionalWriteItemsStart = writeItems.size();
       writeItems.addAll(additionalWriteItems);

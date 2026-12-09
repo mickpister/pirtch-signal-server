@@ -279,21 +279,21 @@ public class DeviceController {
       throw new WebApplicationException(Response.status(409).build());
     }
 
-    final String signalAgent;
+    final String pirtchAgent;
 
     if (deviceActivationRequest.apnToken().isPresent()) {
-      signalAgent = "OWP";
+      pirtchAgent = "OWP";
     } else if (deviceActivationRequest.gcmToken().isPresent()) {
-      signalAgent = "OWA";
+      pirtchAgent = "OWA";
     } else {
-      signalAgent = "OWD";
+      pirtchAgent = "OWD";
     }
 
     try {
       final Pair<Account, Device> accountAndDevice = accounts.addDevice(account.getAccountIdentifier(),
           new DeviceSpec(deviceAttributes.name(),
               authorizationHeader.getPassword(),
-              signalAgent,
+              pirtchAgent,
               capabilities,
               new DeviceIdentityInfo(
                   deviceAttributes.registrationId(),

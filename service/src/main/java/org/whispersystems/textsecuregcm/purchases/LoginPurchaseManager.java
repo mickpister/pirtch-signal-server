@@ -24,7 +24,7 @@ public class LoginPurchaseManager {
   private final IssuedReceiptsManager issuedReceiptsManager;
   private final ServerZkReceiptOperations zkReceiptOperations;
 
-  // Signal Login receipt credentials expire after 5 years
+  // Pirtch Login receipt credentials expire after 5 years
   @VisibleForTesting
   final static Duration LOGIN_EXPIRATION = Duration.ofDays(366 * 5);
 

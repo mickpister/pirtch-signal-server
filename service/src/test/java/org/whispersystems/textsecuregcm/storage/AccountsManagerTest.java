@@ -1094,7 +1094,7 @@ class AccountsManagerTest {
 
     final Device reclaimedPrimaryDevice = reclaimedAccount.getPrimaryDevice();
     assertArrayEquals(primaryDeviceSpec.deviceNameCiphertext(), reclaimedPrimaryDevice.getName());
-    assertEquals(primaryDeviceSpec.signalAgent(), reclaimedPrimaryDevice.getUserAgent());
+    assertEquals(primaryDeviceSpec.pirtchAgent(), reclaimedPrimaryDevice.getUserAgent());
     assertEquals(aciRegistrationId, reclaimedPrimaryDevice.getAccountRegistrationId());
     assertEquals(hasPhoneNumber ? Optional.of(pniRegistrationId) : Optional.empty(), reclaimedPrimaryDevice.getPhoneNumberIdentityRegistrationId());
     assertTrue(reclaimedPrimaryDevice.getFetchesMessages());
@@ -1286,7 +1286,7 @@ class AccountsManagerTest {
 
     final byte[] deviceNameCiphertext = "device-name".getBytes(StandardCharsets.UTF_8);
     final String password = "password";
-    final String signalAgent = "OWT";
+    final String pirtchAgent = "OWT";
     final Set<DeviceCapability> deviceCapabilities = Set.of();
     final int aciRegistrationId = 17;
     final int pniRegistrationId = 19;
@@ -1306,7 +1306,7 @@ class AccountsManagerTest {
         new DeviceSpec(
             deviceNameCiphertext,
             password,
-            signalAgent,
+            pirtchAgent,
             deviceCapabilities,
             new DeviceIdentityInfo(aciRegistrationId, aciSignedPreKey, aciPqLastResortPreKey),
             Optional.of(new DeviceIdentityInfo(pniRegistrationId, pniSignedPreKey, pniPqLastResortPreKey)).filter(_ -> accountHasPhoneNumber),
@@ -1333,7 +1333,7 @@ class AccountsManagerTest {
 
     assertEquals(deviceNameCiphertext, device.getName());
     assertTrue(device.getAuthTokenHash().verify(password));
-    assertEquals(signalAgent, device.getUserAgent());
+    assertEquals(pirtchAgent, device.getUserAgent());
     assertEquals(Collections.emptySet(), device.getCapabilities());
     assertEquals(aciRegistrationId, device.getAccountRegistrationId());
     assertEquals(accountHasPhoneNumber ? Optional.of(pniRegistrationId) : Optional.empty(), device.getPhoneNumberIdentityRegistrationId());

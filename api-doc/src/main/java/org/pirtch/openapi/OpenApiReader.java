@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-package org.signal.openapi;
+package org.pirtch.openapi;
 
 import static com.google.common.base.MoreObjects.firstNonNull;
-import static org.signal.openapi.OpenApiExtension.AUTHENTICATED_ACCOUNT;
-import static org.signal.openapi.OpenApiExtension.OPTIONAL_AUTHENTICATED_ACCOUNT;
+import static org.pirtch.openapi.OpenApiExtension.AUTHENTICATED_ACCOUNT;
+import static org.pirtch.openapi.OpenApiExtension.OPTIONAL_AUTHENTICATED_ACCOUNT;
 
 import com.fasterxml.jackson.annotation.JsonView;
 import com.google.common.collect.ImmutableList;

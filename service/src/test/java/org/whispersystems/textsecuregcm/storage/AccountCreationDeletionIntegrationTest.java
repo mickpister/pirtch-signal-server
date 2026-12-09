@@ -199,7 +199,7 @@ public class AccountCreationDeletionIntegrationTest {
         PhoneNumberUtil.PhoneNumberFormat.E164);
 
     final String password = RandomStringUtils.secure().nextAlphanumeric(16);
-    final String signalAgent = RandomStringUtils.secure().nextAlphabetic(3);
+    final String pirtchAgent = RandomStringUtils.secure().nextAlphabetic(3);
     final int registrationId = ThreadLocalRandom.current().nextInt(Device.MAX_REGISTRATION_ID);
     final int pniRegistrationId = ThreadLocalRandom.current().nextInt(Device.MAX_REGISTRATION_ID);
     final byte[] deviceName = RandomStringUtils.secure().nextAlphabetic(16).getBytes(StandardCharsets.UTF_8);
@@ -241,7 +241,7 @@ public class AccountCreationDeletionIntegrationTest {
         new DeviceSpec(
             deviceName,
             password,
-            signalAgent,
+            pirtchAgent,
             deviceCapabilities,
             new DeviceIdentityInfo(registrationId, aciSignedPreKey, aciPqLastResortPreKey),
             Optional.of(new DeviceIdentityInfo(pniRegistrationId, pniSignedPreKey, pniPqLastResortPreKey)),
@@ -253,7 +253,7 @@ public class AccountCreationDeletionIntegrationTest {
     assertExpectedStoredAccount(account,
         Optional.of(number),
         password,
-        signalAgent,
+        pirtchAgent,
         deliveryChannels,
         registrationId,
         Optional.of(pniRegistrationId),
@@ -281,7 +281,7 @@ public class AccountCreationDeletionIntegrationTest {
   void createAccountWithoutNumber(final DeliveryChannels deliveryChannels)
       throws InvalidInputException, VerificationFailedException, ReceiptAlreadyRedeemedException {
     final String password = RandomStringUtils.secure().nextAlphanumeric(16);
-    final String signalAgent = RandomStringUtils.secure().nextAlphabetic(3);
+    final String pirtchAgent = RandomStringUtils.secure().nextAlphabetic(3);
     final int registrationId = ThreadLocalRandom.current().nextInt(Device.MAX_REGISTRATION_ID);
     final byte[] deviceName = RandomStringUtils.secure().nextAlphabetic(16).getBytes(StandardCharsets.UTF_8);
 
@@ -316,7 +316,7 @@ public class AccountCreationDeletionIntegrationTest {
         new DeviceSpec(
             deviceName,
             password,
-            signalAgent,
+            pirtchAgent,
             deviceCapabilities,
             new DeviceIdentityInfo(registrationId, aciSignedPreKey, aciPqLastResortPreKey),
             Optional.empty(),
@@ -328,7 +328,7 @@ public class AccountCreationDeletionIntegrationTest {
     assertExpectedStoredAccount(account,
         Optional.empty(),
         password,
-        signalAgent,
+        pirtchAgent,
         deliveryChannels,
         registrationId,
         Optional.empty(),
@@ -416,7 +416,7 @@ public class AccountCreationDeletionIntegrationTest {
     }
 
     final String password = RandomStringUtils.secure().nextAlphanumeric(16);
-    final String signalAgent = RandomStringUtils.secure().nextAlphabetic(3);
+    final String pirtchAgent = RandomStringUtils.secure().nextAlphabetic(3);
     final int registrationId = ThreadLocalRandom.current().nextInt(Device.MAX_REGISTRATION_ID);
     final int pniRegistrationId = ThreadLocalRandom.current().nextInt(Device.MAX_REGISTRATION_ID);
     final byte[] deviceName = RandomStringUtils.secure().nextAlphabetic(16).getBytes(StandardCharsets.UTF_8);
@@ -456,7 +456,7 @@ public class AccountCreationDeletionIntegrationTest {
         new IdentityKey(pniKeyPair.getPublicKey()),
         new DeviceSpec(deviceName,
             password,
-            signalAgent,
+            pirtchAgent,
             deviceCapabilities,
             new DeviceIdentityInfo(registrationId, aciSignedPreKey, aciPqLastResortPreKey),
             Optional.of(new DeviceIdentityInfo(pniRegistrationId, pniSignedPreKey, pniPqLastResortPreKey)),
@@ -468,7 +468,7 @@ public class AccountCreationDeletionIntegrationTest {
     assertExpectedStoredAccount(reregisteredAccount,
         Optional.of(number),
         password,
-        signalAgent,
+        pirtchAgent,
         deliveryChannels,
         registrationId,
         Optional.of(pniRegistrationId),
@@ -599,7 +599,7 @@ public class AccountCreationDeletionIntegrationTest {
 
     final Device reclaimedPrimaryDevice = reclaimedAccount.getPrimaryDevice();
     assertArrayEquals(primaryDeviceSpec.deviceNameCiphertext(), reclaimedPrimaryDevice.getName());
-    assertEquals(primaryDeviceSpec.signalAgent(), reclaimedPrimaryDevice.getUserAgent());
+    assertEquals(primaryDeviceSpec.pirtchAgent(), reclaimedPrimaryDevice.getUserAgent());
     assertEquals(aciRegistrationId, reclaimedPrimaryDevice.getAccountRegistrationId());
     assertEquals(hasE164 ? Optional.of(pniRegistrationId) : Optional.empty(), reclaimedPrimaryDevice.getPhoneNumberIdentityRegistrationId());
     assertTrue(reclaimedPrimaryDevice.getFetchesMessages());
@@ -612,7 +612,7 @@ public class AccountCreationDeletionIntegrationTest {
     assertExpectedStoredAccount(reclaimedAccount,
         hasE164 ? Optional.of(number) : Optional.empty(),
         primaryDeviceSpec.password(),
-        primaryDeviceSpec.signalAgent(),
+        primaryDeviceSpec.pirtchAgent(),
         new DeliveryChannels(true, null, null),
         aciRegistrationId,
         hasE164 ? Optional.of(pniRegistrationId) : Optional.empty(),
@@ -638,7 +638,7 @@ public class AccountCreationDeletionIntegrationTest {
         PhoneNumberUtil.PhoneNumberFormat.E164);
 
     final String password = RandomStringUtils.secure().nextAlphanumeric(16);
-    final String signalAgent = RandomStringUtils.secure().nextAlphabetic(3);
+    final String pirtchAgent = RandomStringUtils.secure().nextAlphabetic(3);
     final int registrationId = ThreadLocalRandom.current().nextInt(Device.MAX_REGISTRATION_ID);
     final int pniRegistrationId = ThreadLocalRandom.current().nextInt(Device.MAX_REGISTRATION_ID);
     final byte[] deviceName = RandomStringUtils.secure().nextAlphabetic(16).getBytes(StandardCharsets.UTF_8);
@@ -673,7 +673,7 @@ public class AccountCreationDeletionIntegrationTest {
           new DeviceSpec(
               deviceName,
               password,
-              signalAgent,
+              pirtchAgent,
               deviceCapabilities,
               new DeviceIdentityInfo(registrationId, aciSignedPreKey, aciPqLastResortPreKey),
               Optional.of(new DeviceIdentityInfo(pniRegistrationId, pniSignedPreKey, pniPqLastResortPreKey)),
@@ -690,7 +690,7 @@ public class AccountCreationDeletionIntegrationTest {
           new DeviceSpec(
               deviceName,
               password,
-              signalAgent,
+              pirtchAgent,
               deviceCapabilities,
               new DeviceIdentityInfo(registrationId, aciSignedPreKey, aciPqLastResortPreKey),
               Optional.empty(),
@@ -751,7 +751,7 @@ public class AccountCreationDeletionIntegrationTest {
       existingAccountUuid = existingAccount.getAccountIdentifier();
     }
 
-    final String signalAgent = RandomStringUtils.secure().nextAlphabetic(3);
+    final String pirtchAgent = RandomStringUtils.secure().nextAlphabetic(3);
     final int registrationId = ThreadLocalRandom.current().nextInt(Device.MAX_REGISTRATION_ID);
     final byte[] deviceName = RandomStringUtils.secure().nextAlphabetic(16).getBytes(StandardCharsets.UTF_8);
 
@@ -782,7 +782,7 @@ public class AccountCreationDeletionIntegrationTest {
         receiptPresentation(receiptSerial,  CLOCK.instant().plus(Duration.ofDays(30)), ReceiptLevel.LOGIN.getValue()),
         new DeviceSpec(deviceName,
             password,
-            signalAgent,
+            pirtchAgent,
             deviceCapabilities,
             new DeviceIdentityInfo(registrationId, aciSignedPreKey, aciPqLastResortPreKey),
             Optional.empty(),
@@ -794,7 +794,7 @@ public class AccountCreationDeletionIntegrationTest {
     assertExpectedStoredAccount(retriedAccount,
         Optional.empty(),
         password,
-        signalAgent,
+        pirtchAgent,
         deliveryChannels,
         registrationId,
         Optional.empty(),
@@ -868,7 +868,7 @@ public class AccountCreationDeletionIntegrationTest {
   private void assertExpectedStoredAccount(final Account account,
       final Optional<String> number,
       final String password,
-      final String signalAgent,
+      final String pirtchAgent,
       final DeliveryChannels deliveryChannels,
       final int registrationId,
       final Optional<Integer> pniRegistrationId,
@@ -887,7 +887,7 @@ public class AccountCreationDeletionIntegrationTest {
     final Device primaryDevice = account.getPrimaryDevice();
 
     assertEquals(number, account.getNumber());
-    assertEquals(signalAgent, primaryDevice.getUserAgent());
+    assertEquals(pirtchAgent, primaryDevice.getUserAgent());
     assertEquals(deliveryChannels.fetchesMessages(), primaryDevice.getFetchesMessages());
     assertEquals(registrationId, primaryDevice.getAccountRegistrationId());
     assertEquals(pniRegistrationId, primaryDevice.getPhoneNumberIdentityRegistrationId());

@@ -136,7 +136,7 @@ class WebAuthnCeremonyManagerTest {
 
     @Test
     void verifyRegistrationRejectsWrongOrigin() {
-      final WebAuthnTestHelper helper = new WebAuthnTestHelper(RP_ID, "https://not-signal.example.com",
+      final WebAuthnTestHelper helper = new WebAuthnTestHelper(RP_ID, "https://not-pirtch.example.com",
           EmulatorUtil.NONE_ATTESTATION_AUTHENTICATOR);
 
       final TestRegistrationData regData = helper.register(webAuthnCeremonyManager.startRegistration(UUID.randomUUID(), List.of()));
@@ -147,7 +147,7 @@ class WebAuthnCeremonyManagerTest {
 
     @Test
     void verifyRegistrationRejectsWrongRpId() {
-      final WebAuthnTestHelper helper = new WebAuthnTestHelper("not-signal.example.com", ORIGIN,
+      final WebAuthnTestHelper helper = new WebAuthnTestHelper("not-pirtch.example.com", ORIGIN,
           EmulatorUtil.NONE_ATTESTATION_AUTHENTICATOR);
 
       final TestRegistrationData regData = helper.register(webAuthnCeremonyManager.startRegistration(UUID.randomUUID(), List.of()));
@@ -333,7 +333,7 @@ class WebAuthnCeremonyManagerTest {
       final byte[] challenge = webAuthnCeremonyManager.startAuthentication(identifier, List.of(credential)).challenge();
 
       final WebAuthnTestHelper wrongOrigin =
-          new WebAuthnTestHelper(RP_ID, "https://not-signal.example.com", EmulatorUtil.NONE_ATTESTATION_AUTHENTICATOR);
+          new WebAuthnTestHelper(RP_ID, "https://not-pirtch.example.com", EmulatorUtil.NONE_ATTESTATION_AUTHENTICATOR);
       final TestRegistrationData incorrectOriginData = wrongOrigin.register(webAuthnCeremonyManager.startRegistration(identifier, List.of()));
 
       final AuthenticationData authenticationData = webAuthnCeremonyManager.parseAuthenticationResponse(

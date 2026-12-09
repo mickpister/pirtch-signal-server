@@ -226,7 +226,7 @@ public class AccountController {
   @ManagedAsync
   public void setAccountAttributes(
       @Auth AuthenticatedDevice auth,
-      @HeaderParam(HeaderUtils.X_SIGNAL_AGENT) String signalAgent,
+      @HeaderParam(HeaderUtils.X_SIGNAL_AGENT) String pirtchAgent,
       @NotNull @Valid AccountAttributes attributes) {
 
     final Account account = accounts.getByAccountIdentifier(auth.accountIdentifier())
@@ -244,8 +244,8 @@ public class AccountController {
         d.setName(attributes.getName());
         d.setLastSeen(Util.todayInMillis());
         d.setCapabilities(attributes.getCapabilities());
-        if (StringUtils.isNotBlank(signalAgent)) {
-          d.setUserAgent(signalAgent);
+        if (StringUtils.isNotBlank(pirtchAgent)) {
+          d.setUserAgent(pirtchAgent);
         }
       });
 

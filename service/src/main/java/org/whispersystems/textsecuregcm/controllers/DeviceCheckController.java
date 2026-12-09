@@ -49,7 +49,7 @@ import org.whispersystems.textsecuregcm.util.SystemMapper;
 /**
  * Process platform device attestations.
  * <p>
- * Device attestations allow clients that can prove that they are running a signed signal build on valid Apple hardware.
+ * Device attestations allow clients that can prove that they are running a signed pirtch build on valid Apple hardware.
  * Currently, this is only used to allow beta builds to access backup functionality, since in-app purchases are not
  * available iOS TestFlight builds.
  */

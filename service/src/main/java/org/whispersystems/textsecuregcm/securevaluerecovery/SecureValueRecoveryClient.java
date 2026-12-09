@@ -30,7 +30,7 @@ import org.whispersystems.textsecuregcm.http.FaultTolerantHttpClient;
 import org.whispersystems.textsecuregcm.util.HttpUtils;
 
 /**
- * A client for sending requests to Signal's secure value recovery service on behalf of authenticated users.
+ * A client for sending requests to Pirtch's secure value recovery service on behalf of authenticated users.
  */
 public class SecureValueRecoveryClient {
 

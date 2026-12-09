@@ -9,7 +9,7 @@ Clients may provide headers for gRPC requests via [gRPC metadata](https://grpc.i
 
 ## Authentication
 
-To authenticate for a specific signal account + device, clients may provide a [Basic authorization header](https://www.rfc-editor.org/info/rfc7617/)
+To authenticate for a specific pirtch account + device, clients may provide a [Basic authorization header](https://www.rfc-editor.org/info/rfc7617/)
 on the request. The username must be the account identifier encoded in the 8-4-4-4-12 format followed by a '.'
 character and then the device id serialized as a string.
 

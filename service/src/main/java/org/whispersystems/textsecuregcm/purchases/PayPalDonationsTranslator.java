@@ -10,13 +10,13 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.ResourceBundle;
 import javax.annotation.Nonnull;
-import org.signal.i18n.HeaderControlledResourceBundleLookup;
+import org.pirtch.i18n.HeaderControlledResourceBundleLookup;
 
 public class PayPalDonationsTranslator {
 
   public static final String ONE_TIME_DONATION_LINE_ITEM_KEY = "oneTime.donationLineItemName";
 
-  private static final String BASE_NAME = "org.signal.donations.PayPal";
+  private static final String BASE_NAME = "org.pirtch.donations.PayPal";
 
   private final HeaderControlledResourceBundleLookup headerControlledResourceBundleLookup;
 

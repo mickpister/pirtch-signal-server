@@ -13,7 +13,7 @@ package kt_query;
 import "org/signal/chat/require.proto";
 
 /**
- * An external-facing, read-only key transparency service used by Signal's chat server
+ * An external-facing, read-only key transparency service used by Pirtch's chat server
  * to look up and monitor identifiers.
  * There are three types of identifier mappings stored by the key transparency log:
  * - An ACI which maps to an ACI identity key

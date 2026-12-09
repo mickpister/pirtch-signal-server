@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-package org.signal.integration.config;
+package org.pirtch.integration.config;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

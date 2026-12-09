@@ -16,7 +16,7 @@ import "org/signal/chat/errors.proto";
 import "org/signal/chat/require.proto";
 import "org/signal/chat/tag.proto";
 
-// Provides methods for working with devices attached to a Signal account.
+// Provides methods for working with devices attached to a Pirtch account.
 service Devices {
   option (require.auth) = AUTH_ONLY_AUTHENTICATED;
 

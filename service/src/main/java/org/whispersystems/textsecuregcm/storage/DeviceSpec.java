@@ -15,7 +15,7 @@ import org.whispersystems.textsecuregcm.util.Util;
 public record DeviceSpec(
     byte[] deviceNameCiphertext,
     String password,
-    String signalAgent,
+    String pirtchAgent,
     Set<DeviceCapability> capabilities,
     DeviceIdentityInfo aciInfo,
     Optional<DeviceIdentityInfo> pniInfo,
@@ -35,7 +35,7 @@ public record DeviceSpec(
     device.setCreatedAtCiphertext(
         EncryptDeviceCreationTimestampUtil.encrypt(clock.millis(), aciIdentityKey, deviceId, aciInfo.registrationId()));
     device.setLastSeen(Util.todayInMillis());
-    device.setUserAgent(signalAgent());
+    device.setUserAgent(pirtchAgent());
 
     apnRegistrationId().ifPresent(apnRegistrationId -> device.setApnId(apnRegistrationId.apnRegistrationId()));
     gcmRegistrationId().ifPresent(gcmRegistrationId -> device.setGcmId(gcmRegistrationId.gcmRegistrationId()));
@@ -60,7 +60,7 @@ public record DeviceSpec(
         && fetchesMessages == that.fetchesMessages
         && Arrays.equals(deviceNameCiphertext, that.deviceNameCiphertext)
         && Objects.equals(password, that.password)
-        && Objects.equals(signalAgent, that.signalAgent)
+        && Objects.equals(pirtchAgent, that.pirtchAgent)
         && Objects.equals(capabilities, that.capabilities)
         && Objects.equals(apnRegistrationId, that.apnRegistrationId)
         && Objects.equals(gcmRegistrationId, that.gcmRegistrationId);
@@ -68,7 +68,7 @@ public record DeviceSpec(
 
   @Override
   public int hashCode() {
-    int result = Objects.hash(password, signalAgent, capabilities, aciInfo, pniInfo,
+    int result = Objects.hash(password, pirtchAgent, capabilities, aciInfo, pniInfo,
         fetchesMessages, apnRegistrationId, gcmRegistrationId);
     result = 31 * result + Arrays.hashCode(deviceNameCiphertext);
     return result;

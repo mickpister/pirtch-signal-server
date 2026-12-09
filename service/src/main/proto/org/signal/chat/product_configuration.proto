@@ -33,7 +33,7 @@ message GetConfigurationResponse {
   BackupConfiguration backup = 3;
   // Maximum value of a one-time SEPA donation, in EUR [minor units](https://docs.stripe.com/currencies#minor-units)
   uint64 sepa_maximum_euros = 4;
-  // Configuration for one-time Signal Login purchases
+  // Configuration for one-time Pirtch Login purchases
   LoginConfiguration login = 5;
 }
 
@@ -86,14 +86,14 @@ message BackupConfiguration {
   uint32 free_tier_media_days = 2;
 }
 
-// Configuration for one-time Signal Login purchases
+// Configuration for one-time Pirtch Login purchases
 message LoginConfiguration {
-  // The receipt level associated with a Signal Login purchase
+  // The receipt level associated with a Pirtch Login purchase
   uint64 level = 1;
-  // The play billing productID associated with a Signal Login purchase
+  // The play billing productID associated with a Pirtch Login purchase
   string play_product_id = 2;
-  // The play billing optionID to use to purchase a Signal Login
+  // The play billing optionID to use to purchase a Pirtch Login
   string play_option_id = 4;
-  // The App Store productID associated with a Signal Login purchase
+  // The App Store productID associated with a Pirtch Login purchase
   string app_store_product_id = 3;
 }

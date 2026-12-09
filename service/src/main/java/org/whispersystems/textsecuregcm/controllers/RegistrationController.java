@@ -178,7 +178,7 @@ public class RegistrationController {
           schema = @Schema(type = "string")
       )
       @HeaderParam(HttpHeaders.AUTHORIZATION) @NotNull final BasicAuthorizationHeader authorizationHeader,
-      @HeaderParam(HeaderUtils.X_SIGNAL_AGENT) final String signalAgent,
+      @HeaderParam(HeaderUtils.X_SIGNAL_AGENT) final String pirtchAgent,
       @HeaderParam(HttpHeaders.USER_AGENT) final String userAgent,
       @NotNull @Valid final RegistrationRequest registrationRequest,
       @Context final ContainerRequestContext requestContext)
@@ -193,7 +193,7 @@ public class RegistrationController {
     if (registrationRequest.receiptCredentialPresentation() != null && registrationRequest.receiptCredentialPresentation().length > 0) {
       // A receipt credential presentation will only be present if the caller is trying to register a new account
       // without a phone number, in which case we can (and must) ignore the "username" in the authentication header.
-      response = registerAccountWithoutNumber(authorizationHeader.getPassword(), registrationRequest, userAgent, signalAgent);
+      response = registerAccountWithoutNumber(authorizationHeader.getPassword(), registrationRequest, userAgent, pirtchAgent);
     } else {
       // The caller is either trying to register a new account with a phone number or recover an account by ACI. Either
       // way, the "username" from the auth header is meaningful.
@@ -207,9 +207,9 @@ public class RegistrationController {
       }
 
       if (recoveredAccountIdentifier != null) {
-        response = recoverAccount(recoveredAccountIdentifier, authorizationHeader.getPassword(), registrationRequest, userAgent, signalAgent);
+        response = recoverAccount(recoveredAccountIdentifier, authorizationHeader.getPassword(), registrationRequest, userAgent, pirtchAgent);
       } else {
-        response = registerAccountWithNumber(authorizationHeader.getUsername(), authorizationHeader.getPassword(), registrationRequest, requestContext, userAgent, signalAgent);
+        response = registerAccountWithNumber(authorizationHeader.getUsername(), authorizationHeader.getPassword(), registrationRequest, requestContext, userAgent, pirtchAgent);
       }
     }
 
@@ -222,7 +222,7 @@ public class RegistrationController {
       final RegistrationRequest registrationRequest,
       final ContainerRequestContext requestContext,
       final String userAgent,
-      final String signalAgent)
+      final String pirtchAgent)
       throws RateLimitExceededException, InterruptedException, RegistrationLockFailureException, MfaFailureException {
 
     if (registrationRequest.pniIdentityKey() == null) {
@@ -288,7 +288,7 @@ public class RegistrationController {
         new DeviceSpec(
             registrationRequest.accountAttributes().getName(),
             password,
-            signalAgent,
+            pirtchAgent,
             registrationRequest.accountAttributes().getCapabilities(),
             new DeviceIdentityInfo(
                 registrationRequest.accountAttributes().getRegistrationId(),
@@ -333,7 +333,7 @@ public class RegistrationController {
       final String password,
       final RegistrationRequest registrationRequest,
       final String userAgent,
-      final String signalAgent) {
+      final String pirtchAgent) {
 
     if (!dynamicConfigurationManager.getConfiguration().getLoginPurchaseConfiguration().enabled()) {
       throw new BadRequestException("login purchases are not enabled");
@@ -374,7 +374,7 @@ public class RegistrationController {
           new DeviceSpec(
               registrationRequest.accountAttributes().getName(),
               password,
-              signalAgent,
+              pirtchAgent,
               registrationRequest.accountAttributes().getCapabilities(),
               new DeviceIdentityInfo(registrationRequest.accountAttributes().getRegistrationId(), registrationRequest.deviceActivationRequest()
                   .aciSignedPreKey(), registrationRequest.deviceActivationRequest().aciPqLastResortPreKey()),
@@ -399,7 +399,7 @@ public class RegistrationController {
       final String password,
       final RegistrationRequest registrationRequest,
       final String userAgent,
-      final String signalAgent) throws RegistrationLockFailureException, RateLimitExceededException, MfaFailureException {
+      final String pirtchAgent) throws RegistrationLockFailureException, RateLimitExceededException, MfaFailureException {
 
     if (!dynamicConfigurationManager.getConfiguration().getLoginPurchaseConfiguration().enabled()) {
       throw new BadRequestException("login purchases are not enabled");
@@ -437,8 +437,8 @@ public class RegistrationController {
     existingAccount = checkMfa(existingAccount, registrationRequest.webAuthnResponse(), registrationRequest.totp());
 
     final Account reclaimedAccount = existingAccount.getNumber().isPresent()
-        ? recoverAccountWithPhoneNumber(existingAccount, registrationRequest, password, userAgent, signalAgent)
-        : recoverAccountWithoutPhoneNumber(existingAccount, registrationRequest, password, userAgent, signalAgent);
+        ? recoverAccountWithPhoneNumber(existingAccount, registrationRequest, password, userAgent, pirtchAgent)
+        : recoverAccountWithoutPhoneNumber(existingAccount, registrationRequest, password, userAgent, pirtchAgent);
 
     Metrics.counter(ACCOUNT_CREATED_COUNTER_NAME, Tags.of(UserAgentTagUtil.getPlatformTag(userAgent),
             Tag.of(VERIFICATION_TYPE_TAG_NAME, registrationRequest.verificationType().name())))
@@ -453,7 +453,7 @@ public class RegistrationController {
       final RegistrationRequest registrationRequest,
       final String password,
       final String userAgent,
-      final String signalAgent) {
+      final String pirtchAgent) {
 
     return accounts.recover(existingAccount,
         registrationRequest.accountAttributes(),
@@ -462,7 +462,7 @@ public class RegistrationController {
         new DeviceSpec(
             registrationRequest.accountAttributes().getName(),
             password,
-            signalAgent,
+            pirtchAgent,
             registrationRequest.accountAttributes().getCapabilities(),
             new DeviceIdentityInfo(
                 registrationRequest.accountAttributes().getRegistrationId(),
@@ -479,7 +479,7 @@ public class RegistrationController {
       final RegistrationRequest registrationRequest,
       final String password,
       final String userAgent,
-      final String signalAgent) throws RegistrationLockFailureException, RateLimitExceededException {
+      final String pirtchAgent) throws RegistrationLockFailureException, RateLimitExceededException {
 
     registrationLockVerificationManager.verifyRegistrationLock(existingAccount,
         registrationRequest.accountAttributes().getRegistrationLock(),
@@ -496,7 +496,7 @@ public class RegistrationController {
         new DeviceSpec(
             registrationRequest.accountAttributes().getName(),
             password,
-            signalAgent,
+            pirtchAgent,
             registrationRequest.accountAttributes().getCapabilities(),
             new DeviceIdentityInfo(
                 registrationRequest.accountAttributes().getRegistrationId(),

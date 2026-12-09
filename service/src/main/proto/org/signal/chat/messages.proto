@@ -166,10 +166,10 @@ enum SendMessageType {
   UNSPECIFIED = 0;
 
   // A double-ratchet message represents a "normal," "unsealed-sender" message
-  // encrypted using the Double Ratchet within an established Signal session.
+  // encrypted using the Double Ratchet within an established Pirtch session.
   DOUBLE_RATCHET = 1;
 
-  // A prekey message begins a new Signal session. The `content` of a prekey
+  // A prekey message begins a new Pirtch session. The `content` of a prekey
   // message is a superset of a double-ratchet message's `content` and
   // contains the sender's identity public key and information identifying the
   // pre-keys used in the message's ciphertext.
@@ -201,12 +201,12 @@ message SendAuthenticatedSenderMessageRequest {
   common.ServiceIdentifier destination = 1;
 
   // If true, this message will only be delivered to destination devices that
-  // have an active message delivery channel with a Signal server.
+  // have an active message delivery channel with a Pirtch server.
   bool ephemeral = 2;
 
   // Indicates whether this message is urgent and should trigger a high-priority
   // notification if the destination device does not have an active message
-  // delivery channel with a Signal server
+  // delivery channel with a Pirtch server
   bool urgent = 3;
 
   // The messages to send to the destination account.
@@ -241,7 +241,7 @@ message SendSyncMessageRequest {
 
   // Indicates whether this message is urgent and should trigger a high-priority
   // notification if the destination device does not have an active message
-  // delivery channel with a Signal server
+  // delivery channel with a Pirtch server
   bool urgent = 1;
 
   // The messages to send to the destination account.
@@ -255,12 +255,12 @@ message SendSealedSenderMessageRequest {
   common.ServiceIdentifier destination = 1;
 
   // If true, this message will only be delivered to destination devices that
-  // have an active message delivery channel with a Signal server.
+  // have an active message delivery channel with a Pirtch server.
   bool ephemeral = 2;
 
   // Indicates whether this message is urgent and should trigger a high-priority
   // notification if the destination device does not have an active message
-  // delivery channel with a Signal server
+  // delivery channel with a Pirtch server
   bool urgent = 3;
 
   // The messages to send to the destination account.
@@ -287,7 +287,7 @@ message SendStoryMessageRequest {
 
   // Indicates whether this message is urgent and should trigger a high-priority
   // notification if the destination device does not have an active message
-  // delivery channel with a Signal server
+  // delivery channel with a Pirtch server
   bool urgent = 2;
 
   // The messages to send to the destination account.
@@ -332,12 +332,12 @@ message MultiRecipientMessage {
 message SendMultiRecipientMessageRequest {
 
   // If true, this message will only be delivered to destination devices that
-  // have an active message delivery channel with a Signal server.
+  // have an active message delivery channel with a Pirtch server.
   bool ephemeral = 1;
 
   // Indicates whether this message is urgent and should trigger a high-priority
   // notification if the destination device does not have an active message
-  // delivery channel with a Signal server
+  // delivery channel with a Pirtch server
   bool urgent = 2;
 
   // The multi-recipient message to send to all destination accounts and
@@ -352,7 +352,7 @@ message SendMultiRecipientStoryRequest {
 
   // Indicates whether this message is urgent and should trigger a high-priority
   // notification if the destination device does not have an active message
-  // delivery channel with a Signal server
+  // delivery channel with a Pirtch server
   bool urgent = 1;
 
   // The multi-recipient story message to send to all destination accounts and
@@ -362,7 +362,7 @@ message SendMultiRecipientStoryRequest {
 
 message MultiRecipientSuccess {
   // A list of destination service identifiers that could not be resolved to
-  // registered Signal accounts. The  message in the original request was sent
+  // registered Pirtch accounts. The  message in the original request was sent
   // to all service identifiers/devices in the original request except for the
   // destination devices associated with the service identifiers in this list.
   repeated common.ServiceIdentifier unresolved_recipients = 1;
